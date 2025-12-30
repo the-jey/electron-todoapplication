@@ -18,6 +18,7 @@ function createWindow(): void {
       sandbox: false
     },
     resizable: false,
+    hasShadow: true,
   })
 
   mainWindow.on('ready-to-show', () => {

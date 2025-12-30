@@ -7,3 +7,13 @@
   background: #334155;
   border-radius: 10px;
 }
+
+@utility drag-enabled {
+  -webkit-app-region: drag;
+  cursor: pointer !important;
+}
+  
+@utility drag-disabled {
+  -webkit-app-region: no-drag;
+  cursor: default !important;
+}
