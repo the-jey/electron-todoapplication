@@ -18,7 +18,7 @@ function App(): React.JSX.Element {
   }
 
   return (
-    <div className="h-screen bg-slate-900 text-white p-8 overflow-hidden flex flex-col">
+    <div className="h-screen bg-slate-900 text-white p-8 overflow-hidden flex flex-col rounded-3xl">
       <header className="mb-8">
         <h1 className="text-3xl font-bold bg-linear-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
           Focus Board
