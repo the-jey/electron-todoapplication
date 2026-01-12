@@ -1,5 +1,6 @@
 import { app, shell, BrowserWindow, ipcMain } from 'electron'
-import { join } from 'path'
+import path, { join } from 'path'
+import fs from 'fs'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 
@@ -18,7 +19,7 @@ function createWindow(): void {
       sandbox: false
     },
     resizable: false,
-    hasShadow: true,
+    hasShadow: true
   })
 
   mainWindow.on('ready-to-show', () => {
@@ -76,3 +77,14 @@ app.on('window-all-closed', () => {
 
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and require them here.
+const DATA_PATH = path.join(app.getPath('userData'), 'todos.json')
+
+ipcMain.handle('load-todos', () => {
+  if (!fs.existsSync(DATA_PATH)) return []
+  const data = fs.readFileSync(DATA_PATH, 'utf-8')
+  return JSON.parse(data)
+})
+
+ipcMain.handle('save-todos', (_event, todos) => {
+  fs.writeFileSync(DATA_PATH, JSON.stringify(todos))
+})
