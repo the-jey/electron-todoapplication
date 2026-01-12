@@ -1,29 +1,41 @@
-import { ChangeEvent, useState } from "react"
+import { ChangeEvent, useEffect, useState } from 'react'
 
 interface Todo {
-  id: number;
-  text: string;
-  completed: boolean;
+  id: number
+  text: string
+  completed: boolean
 }
 
 function App(): React.JSX.Element {
-  const [todos, setTodos] = useState<Todo[]>([]);
-  const [input, setInput] = useState('');
-  const [disabled, setDisabled] = useState(true); 
+  const [todos, setTodos] = useState<Todo[]>([])
+  const [input, setInput] = useState('')
+  const [disabled, setDisabled] = useState(true)
+  const [isLoaded, setIsloaded] = useState(false)
+
+  useEffect(() => {
+    const init = async () => {
+      const savedTodos = await window.api.loadTodos()
+      if (savedTodos) setTodos(savedTodos)
+      setIsloaded(true)
+    }
+    init()
+  }, [])
+
+  useEffect(() => {
+    if (isLoaded) window.api.saveTodos(todos)
+  }, [todos, isLoaded])
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-    if (e.target.value.trim().length > 0) 
-      setDisabled(false);
-    else
-      setDisabled(true);
+    if (e.target.value.trim().length > 0) setDisabled(false)
+    else setDisabled(true)
 
-    setInput(e.target.value);
+    setInput(e.target.value)
   }
 
   const addTask = () => {
     if (input.trim()) {
-      setTodos([...todos, {id: Date.now(), text: input, completed: false}]);
-      setInput('');
+      setTodos([...todos, { id: Date.now(), text: input, completed: false }])
+      setInput('')
     }
   }
 
@@ -54,12 +66,15 @@ function App(): React.JSX.Element {
 
       <div className="flex-1 overflow-y-auto space-y-3 pr-2 drag-disabled">
         {todos.map((todo) => (
-          <div key={todo.id} className="bg-slate-800/50 p-4 rounded-xl border border-slate-700 flex items-center justify-between group">
+          <div
+            key={todo.id}
+            className="bg-slate-800/50 p-4 rounded-xl border border-slate-700 flex items-center justify-between group"
+          >
             <span className="text-slate-200 truncate select-none">{todo.text}</span>
-            <button 
+            <button
               onClick={() => setTodos(todos.filter((t) => t.id !== todo.id))}
               className="text-slate-500 border border-slate-500 hover:border-white hover:text-white bg-red-500/50 py-1 px-3 rounded-md hover:bg-red-500 opacity-0 group-hover:opacity-100 transition-all ml-2 cursor-pointer"
-              >
+            >
               Delete
             </button>
           </div>
